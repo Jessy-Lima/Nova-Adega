@@ -653,8 +653,8 @@ html[data-tema="claro"] .btn-desativar {
 }
 
 html[data-tema="claro"] .btn-desativar:hover {
-    background: #FEF3C7;
-    border-color: #FEF3C7;
-    color: #121212;
+    background: #ffffff;
+    border-color: #C49A58;
+    color: #765000;
     transform: translateY(-1px);
 }

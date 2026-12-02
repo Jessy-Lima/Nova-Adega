@@ -895,9 +895,9 @@ html[data-tema="claro"] .btn-status.btn-desativar {
 }
 
 html[data-tema="claro"] .btn-status.btn-desativar:hover {
-    background: #FEF3C7;
-    border-color: #FEF3C7;
-    color: #121212;
+    background: #ffffff;
+    border-color: #C49A58;
+    color: #92712D;
     transform: translateY(-1px);
 }
 
@@ -908,8 +908,8 @@ html[data-tema="claro"] .btn-editar {
 
 html[data-tema="claro"] .btn-editar:hover {
     color: #FFFFFF;
-    background: #92712D;
-    border-color: #92712D;
+    background: #FDE68A;
+    border-color: #b0a269;
 }
 
 html[data-tema="claro"] .categorias-page .paginacao a:hover {

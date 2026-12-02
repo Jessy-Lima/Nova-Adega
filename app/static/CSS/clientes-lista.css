@@ -953,16 +953,16 @@ html[data-tema="claro"] .status.inativo > span {
 ========================================================= */
 
 html[data-tema="claro"] .btn-editar {
-    background: #FFF5E9;
+    background: #ffffff;
 
-    border-color: #E5C6A5;
-    color: #765000;
+    border-color: #C8A85E;
+    color: #92712D;
 }
 
 html[data-tema="claro"] .btn-editar:hover {
-    background: #FFE4C4;
+    background: #FDE68A;
 
-    border-color: #C49A58;
+    border-color: #e1cf87;
     color: #5C3514;
 }
 
@@ -994,9 +994,9 @@ html[data-tema="claro"] .btn-status.btn-desativar {
 }
 
 html[data-tema="claro"] .btn-status.btn-desativar:hover {
-    background: #FEF3C7;
-    border-color: #FEF3C7;
-    color: #121212;
+    background: #ffffff;
+    border-color: #C49A58;
+    color: #765000;
 
     transform: translateY(-1px);
 }
