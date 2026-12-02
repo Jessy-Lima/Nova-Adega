@@ -1,23 +1,16 @@
 
 /* =========================================================
-   NOVA ADEGA
-   FORMULÁRIO DE CLIENTES
-   Visual compacto, elegante e organizado
-========================================================= */
-
-
-/* =========================================================
-   VARIÁVEIS
+   NOVA ADEGA — CADASTRO DE CLIENTES
+   Layout elegante, compacto e tema escuro/dourado
 ========================================================= */
 
 :root {
     --cliente-fundo: #121212;
+    --cliente-card: #1E1E1E;
     --cliente-campo: #181818;
     --cliente-borda: #383838;
-
     --cliente-dourado: #FDE68A;
     --cliente-dourado-claro: #FEF3C7;
-
     --cliente-texto: #F9FAFB;
     --cliente-secundario: #A1A1AA;
 }
@@ -30,32 +23,30 @@
 .cliente-form-page {
     width: 100%;
     min-height: calc(100vh - 139px);
-
     display: flex;
     justify-content: center;
     align-items: flex-start;
-
-    padding: 42px 25px 55px;
-
+    padding: 38px 22px 50px;
     box-sizing: border-box;
 }
 
 
 /* =========================================================
-   CONTEÚDO PRINCIPAL
+   CARD PRINCIPAL
 ========================================================= */
 
 .cliente-form-card {
     width: 100%;
-    max-width: 680px;
+    max-width: 700px;
+    padding: 30px 32px;
+    margin: 0 auto;
 
-    margin: 0;
-    padding: 0;
+    background: var(--cliente-card);
+    border: 1px solid rgba(253, 230, 138, 0.16);
+    border-radius: 15px;
 
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.20);
+    box-sizing: border-box;
 }
 
 
@@ -64,32 +55,24 @@
 ========================================================= */
 
 .cliente-form-header {
-    position: relative;
-
-    margin-bottom: 34px;
+    margin-bottom: 27px;
     padding-bottom: 19px;
-
-    border-bottom: 1px solid rgba(253, 230, 138, 0.16);
+    border-bottom: 1px solid rgba(253, 230, 138, 0.18);
 }
 
 .cliente-form-header h1 {
-    margin: 0 0 9px;
-
-    color: var(--cliente-texto);
-
-    font-size: 30px;
-    line-height: 1.25;
+    margin: 0 0 7px;
+    color: var(--cliente-dourado);
+    font-size: 25px;
+    line-height: 1.3;
     font-weight: 700;
-
-    letter-spacing: -0.6px;
+    letter-spacing: -0.4px;
 }
 
 .cliente-form-header p {
     margin: 0;
-
     color: var(--cliente-secundario);
-
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
 }
 
@@ -100,10 +83,8 @@
 
 .cliente-form-box {
     width: 100%;
-
     margin: 0;
     padding: 0;
-
     background: transparent;
     border: none;
     box-shadow: none;
@@ -116,21 +97,18 @@
 
 .cliente-field {
     width: 100%;
-    margin-bottom: 23px;
+    margin-bottom: 19px;
 }
 
 .cliente-field label {
     display: flex;
     align-items: center;
     gap: 5px;
-
-    margin-bottom: 9px;
+    margin-bottom: 8px;
 
     color: #EAEAEA;
-
     font-size: 13px;
     font-weight: 600;
-    line-height: 1.4;
 }
 
 .cliente-required {
@@ -140,9 +118,7 @@
 
 .cliente-optional {
     margin-left: 4px;
-
     color: #888888;
-
     font-size: 11px;
     font-weight: 400;
 }
@@ -154,31 +130,23 @@
 
 .cliente-field input {
     display: block;
-
     width: 100%;
-    height: 46px;
-
-    padding: 0 15px;
+    height: 44px;
+    padding: 0 13px;
     margin: 0;
 
     box-sizing: border-box;
 
     background: var(--cliente-campo);
-
     border: 1px solid var(--cliente-borda);
-    border-radius: 9px;
-
+    border-radius: 8px;
     outline: none;
 
     color: var(--cliente-texto);
-
     font-family: inherit;
     font-size: 13px;
 
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
+    transition: 0.2s ease;
 }
 
 .cliente-field input::placeholder {
@@ -192,9 +160,7 @@
 
 .cliente-field input:focus {
     background: #1B1A17;
-
     border-color: var(--cliente-dourado);
-
     box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.09);
 }
 
@@ -205,42 +171,32 @@
 
 .cliente-associated {
     width: 100%;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 18px;
 
-    padding: 17px 18px;
-    margin: 29px 0 27px;
+    padding: 15px 17px;
+    margin: 25px 0;
 
     box-sizing: border-box;
 
-    background: rgba(253, 230, 138, 0.045);
-
-    border: 1px solid rgba(253, 230, 138, 0.17);
+    background: rgba(253, 230, 138, 0.05);
+    border: 1px solid rgba(253, 230, 138, 0.19);
     border-radius: 10px;
 
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
+    transition: 0.2s ease;
 }
 
 .cliente-associated:hover {
-    background: rgba(253, 230, 138, 0.07);
-    border-color: rgba(253, 230, 138, 0.28);
+    background: rgba(253, 230, 138, 0.08);
+    border-color: rgba(253, 230, 138, 0.32);
 }
 
 .cliente-associated:has(.cliente-switch input:checked) {
     background: rgba(253, 230, 138, 0.09);
     border-color: rgba(253, 230, 138, 0.38);
 }
-
-
-/* =========================================================
-   TEXTO DO CLIENTE ASSOCIADO
-========================================================= */
 
 .cliente-associated-info {
     display: block;
@@ -249,23 +205,16 @@
 
 .cliente-associated-info strong {
     display: block;
-
     margin-bottom: 5px;
-
     color: #F5E8BD;
-
     font-size: 13px;
-    line-height: 1.4;
     font-weight: 650;
 }
 
 .cliente-associated-info p {
     max-width: 450px;
-
     margin: 0;
-
-    color: #A1A1AA;
-
+    color: var(--cliente-secundario);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -277,51 +226,38 @@
 
 .cliente-switch {
     position: relative;
-
     width: 43px;
     height: 24px;
     min-width: 43px;
-
     display: block;
-
     cursor: pointer;
 }
 
 .cliente-switch input {
     position: absolute;
-
     width: 1px;
     height: 1px;
-
     opacity: 0;
 }
 
 .cliente-slider {
     position: absolute;
     inset: 0;
-
     background: #353535;
-
     border: 1px solid #555555;
     border-radius: 30px;
-
     transition: 0.25s ease;
 }
 
 .cliente-slider::before {
     content: "";
-
     position: absolute;
-
     width: 17px;
     height: 17px;
-
     left: 3px;
     top: 2px;
-
     background: #BDBDBD;
     border-radius: 50%;
-
     transition: 0.25s ease;
 }
 
@@ -349,63 +285,22 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    gap: 11px;
 
-    gap: 10px;
+    padding-top: 20px;
+    margin-top: 8px;
 
-    padding-top: 21px;
-    margin-top: 5px;
-
-    border-top: 1px solid #333333;
+    border-top: 1px solid rgba(253, 230, 138, 0.15);
 }
 
 
 /* =========================================================
-   BOTÃO CANCELAR
+   BOTÃO CANCELAR — AMARELINHO
 ========================================================= */
 
-.cliente-btn-cancel {
-    min-height: 43px;
-
-    padding: 0 20px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #FDE68A;
-
-    border: 1px solid #FDE68A;
-    border-radius: 9px;
-
-    color: #29251F;
-
-    text-decoration: none;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    transition: 0.2s ease;
-}
-
-.cliente-btn-cancel:hover {
-    background: #FEF3C7;
-
-    border-color: #FEF3C7;
-
-    color: #29251F;
-
-    transform: translateY(-1px);
-}
-
-
-/* =========================================================
-   BOTÃO CADASTRAR / SALVAR
-========================================================= */
-
-.cliente-btn-save {
-    min-width: 155px;
-    min-height: 43px;
-
+.cliente-form-actions a.cliente-btn-cancel,
+.cliente-form-actions .cliente-btn-cancel {
+    min-height: 42px;
     padding: 0 21px;
 
     display: inline-flex;
@@ -413,9 +308,52 @@
     justify-content: center;
 
     background: #FDE68A;
+    background-color: #FDE68A;
 
     border: 1px solid #FDE68A;
-    border-radius: 9px;
+    border-radius: 8px;
+
+    color: #29251F;
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cliente-form-actions a.cliente-btn-cancel:hover,
+.cliente-form-actions .cliente-btn-cancel:hover {
+    background: #FEF3C7;
+    background-color: #FEF3C7;
+    border-color: #FEF3C7;
+    color: #29251F;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   BOTÃO CADASTRAR / SALVAR — AMARELINHO
+========================================================= */
+
+.cliente-form-actions button.cliente-btn-save,
+.cliente-form-actions input.cliente-btn-save,
+.cliente-form-actions .cliente-btn-save {
+    min-width: 155px;
+    min-height: 42px;
+    padding: 0 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FDE68A;
+    background-color: #FDE68A;
+
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
 
     color: #29251F;
 
@@ -424,26 +362,26 @@
     font-weight: 700;
 
     cursor: pointer;
+    transition: 0.2s ease;
 
-    transition:
-        background 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+    box-shadow: 0 3px 10px rgba(253, 230, 138, 0.10);
 }
 
-.cliente-btn-save:hover {
+.cliente-form-actions button.cliente-btn-save:hover,
+.cliente-form-actions input.cliente-btn-save:hover,
+.cliente-form-actions .cliente-btn-save:hover {
     background: #FEF3C7;
+    background-color: #FEF3C7;
 
     border-color: #FEF3C7;
-
     color: #29251F;
 
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 
-    box-shadow: 0 5px 15px rgba(253, 230, 138, 0.15);
+    box-shadow: 0 5px 14px rgba(253, 230, 138, 0.19);
 }
 
-.cliente-btn-save:active {
+.cliente-form-actions .cliente-btn-save:active {
     transform: translateY(0);
 }
 
@@ -452,8 +390,10 @@
    MODO CLARO
 ========================================================= */
 
-html[data-tema="claro"] .cliente-form-page {
-    color: #29251F;
+html[data-tema="claro"] .cliente-form-card {
+    background: #FFFFFF;
+    border-color: #E9DCCB;
+    box-shadow: 0 6px 22px rgba(80, 50, 20, 0.07);
 }
 
 html[data-tema="claro"] .cliente-form-header {
@@ -461,7 +401,7 @@ html[data-tema="claro"] .cliente-form-header {
 }
 
 html[data-tema="claro"] .cliente-form-header h1 {
-    color: #5C3514;
+    color: #8A5A20;
 }
 
 html[data-tema="claro"] .cliente-form-header p {
@@ -500,11 +440,6 @@ html[data-tema="claro"] .cliente-field input:focus {
     box-shadow: 0 0 0 3px rgba(196, 154, 88, 0.12);
 }
 
-
-/* =========================================================
-   CLIENTE ASSOCIADO — MODO CLARO
-========================================================= */
-
 html[data-tema="claro"] .cliente-associated {
     background: #FFFAF1;
     border-color: #E9D9BB;
@@ -515,11 +450,6 @@ html[data-tema="claro"] .cliente-associated:hover {
     border-color: #DCC49A;
 }
 
-html[data-tema="claro"] .cliente-associated:has(.cliente-switch input:checked) {
-    background: #FFF4D9;
-    border-color: #D8BA7B;
-}
-
 html[data-tema="claro"] .cliente-associated-info strong {
     color: #76501F;
 }
@@ -527,11 +457,6 @@ html[data-tema="claro"] .cliente-associated-info strong {
 html[data-tema="claro"] .cliente-associated-info p {
     color: #82766A;
 }
-
-
-/* =========================================================
-   INTERRUPTOR — MODO CLARO
-========================================================= */
 
 html[data-tema="claro"] .cliente-slider {
     background: #E8DED2;
@@ -551,27 +476,8 @@ html[data-tema="claro"] .cliente-switch input:checked + .cliente-slider::before 
     background: #FFFFFF;
 }
 
-
-/* =========================================================
-   BOTÕES — MODO CLARO
-========================================================= */
-
 html[data-tema="claro"] .cliente-form-actions {
     border-top-color: #E9DCCB;
-}
-
-html[data-tema="claro"] .cliente-btn-cancel,
-html[data-tema="claro"] .cliente-btn-save {
-    background: #FDE68A;
-    border-color: #FDE68A;
-    color: #29251F;
-}
-
-html[data-tema="claro"] .cliente-btn-cancel:hover,
-html[data-tema="claro"] .cliente-btn-save:hover {
-    background: #FEF3C7;
-    border-color: #FEF3C7;
-    color: #29251F;
 }
 
 
@@ -581,7 +487,7 @@ html[data-tema="claro"] .cliente-btn-save:hover {
 
 @media (max-width: 850px) {
     .cliente-form-page {
-        padding: 32px 22px 45px;
+        padding: 30px 20px 40px;
     }
 
     .cliente-form-card {
@@ -589,27 +495,30 @@ html[data-tema="claro"] .cliente-btn-save:hover {
     }
 }
 
-
 @media (max-width: 600px) {
     .cliente-form-page {
-        padding: 27px 18px 35px;
+        padding: 24px 14px 32px;
+    }
+
+    .cliente-form-card {
+        padding: 23px 18px;
     }
 
     .cliente-form-header {
-        margin-bottom: 27px;
+        margin-bottom: 23px;
     }
 
     .cliente-form-header h1 {
-        font-size: 26px;
+        font-size: 23px;
     }
 
     .cliente-field {
-        margin-bottom: 19px;
+        margin-bottom: 17px;
     }
 
     .cliente-associated {
-        padding: 14px;
-        margin: 24px 0;
+        padding: 13px;
+        margin: 21px 0;
     }
 
     .cliente-associated-info p {
@@ -622,16 +531,15 @@ html[data-tema="claro"] .cliente-btn-save:hover {
         gap: 9px;
     }
 
-    .cliente-btn-cancel,
-    .cliente-btn-save {
+    .cliente-form-actions .cliente-btn-cancel,
+    .cliente-form-actions .cliente-btn-save {
         width: 100%;
     }
 }
 
-
 @media (max-width: 360px) {
     .cliente-form-header h1 {
-        font-size: 24px;
+        font-size: 21px;
     }
 
     .cliente-associated-info p {
