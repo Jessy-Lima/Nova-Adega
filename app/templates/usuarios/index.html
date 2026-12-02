@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}
@@ -51,7 +52,7 @@ Usuários — Nova Adega
     </div>
     {% endif %}
 
-    <!-- FILTRO DE ORDENAÇÃO -->
+    <!-- BUSCA E FILTROS -->
     <div class="usuarios-controles">
 
         <form
@@ -60,57 +61,107 @@ Usuários — Nova Adega
             class="usuarios-filtro"
         >
 
-            <label for="ordenar">
-                Ordenar por:
-            </label>
+            <!-- BUSCAR USUÁRIO -->
+            <div class="campo-busca">
 
-            <select
-                name="ordenar"
-                id="ordenar"
-                onchange="this.form.submit()"
+                <label for="busca">
+                    Buscar usuário
+                </label>
+
+                <input
+                    type="text"
+                    name="busca"
+                    id="busca"
+                    placeholder="Buscar por nome ou e-mail..."
+                    value="{{ busca }}"
+                >
+
+            </div>
+
+            <!-- ORDENAÇÃO -->
+            <div class="campo-ordenacao">
+
+                <label for="ordenar">
+                    Ordenar por:
+                </label>
+
+                <select
+                    name="ordenar"
+                    id="ordenar"
+                >
+
+                    <option value="nome_asc"
+                        {% if ordenar == 'nome_asc' %}selected{% endif %}>
+                        Nome A–Z
+                    </option>
+
+                    <option value="nome_desc"
+                        {% if ordenar == 'nome_desc' %}selected{% endif %}>
+                        Nome Z–A
+                    </option>
+
+                    <option value="email_asc"
+                        {% if ordenar == 'email_asc' %}selected{% endif %}>
+                        E-mail A–Z
+                    </option>
+
+                    <option value="email_desc"
+                        {% if ordenar == 'email_desc' %}selected{% endif %}>
+                        E-mail Z–A
+                    </option>
+
+                    <option value="perfil"
+                        {% if ordenar == 'perfil' %}selected{% endif %}>
+                        Perfil
+                    </option>
+
+                    <option value="ativos"
+                        {% if ordenar == 'ativos' %}selected{% endif %}>
+                        Usuários ativos
+                    </option>
+
+                    <option value="inativos"
+                        {% if ordenar == 'inativos' %}selected{% endif %}>
+                        Usuários inativos
+                    </option>
+
+                    <option value="recentes"
+                        {% if ordenar == 'recentes' %}selected{% endif %}>
+                        Mais recentes
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="botoes-filtro">
+
+                <button
+                    type="submit"
+                    class="btn-filtrar"
+                >
+                    Filtrar
+                </button>
+
+                {% if busca %}
+                <a
+                    href="/usuarios/"
+                    class="btn-limpar"
+                >
+                    Limpar
+                </a>
+                {% endif %}
+
+            </div>
+
+            <input type="hidden" name="pagina" value="1">
+
+            <input
+                type="hidden"
+                name="por_pagina"
+                value="{{ por_pagina }}"
             >
-
-                <option value="nome_asc"
-                    {% if ordenar == 'nome_asc' %}selected{% endif %}>
-                    Nome A–Z
-                </option>
-
-                <option value="nome_desc"
-                    {% if ordenar == 'nome_desc' %}selected{% endif %}>
-                    Nome Z–A
-                </option>
-
-                <option value="email_asc"
-                    {% if ordenar == 'email_asc' %}selected{% endif %}>
-                    E-mail A–Z
-                </option>
-
-                <option value="email_desc"
-                    {% if ordenar == 'email_desc' %}selected{% endif %}>
-                    E-mail Z–A
-                </option>
-
-                <option value="perfil"
-                    {% if ordenar == 'perfil' %}selected{% endif %}>
-                    Perfil
-                </option>
-
-                <option value="ativos"
-                    {% if ordenar == 'ativos' %}selected{% endif %}>
-                    Usuários ativos
-                </option>
-
-                <option value="inativos"
-                    {% if ordenar == 'inativos' %}selected{% endif %}>
-                    Usuários inativos
-                </option>
-
-                <option value="recentes"
-                    {% if ordenar == 'recentes' %}selected{% endif %}>
-                    Mais recentes
-                </option>
-
-            </select>
 
         </form>
 
@@ -172,7 +223,10 @@ Usuários — Nova Adega
                     <td class="acoes-usuario">
 
                         <!-- EDITAR -->
-                        <a href="/usuarios/{{ u.id }}/editar" class="btn-editar">
+                        <a
+                            href="/usuarios/{{ u.id }}/editar"
+                            class="btn-editar"
+                        >
                             Editar
                         </a>
 
@@ -188,9 +242,9 @@ Usuários — Nova Adega
                                 class="{{ 'btn-desativar' if u.ativo else 'btn-ativar' }}"
                             >
                                 {{
-                                "Desativar"
-                                if u.ativo
-                                else "Ativar"
+                                    "Desativar"
+                                    if u.ativo
+                                    else "Ativar"
                                 }}
                             </button>
 
@@ -216,7 +270,6 @@ Usuários — Nova Adega
 
     </div>
 
-
     <!-- PAGINAÇÃO -->
     {% if total_usuarios > 0 %}
 
@@ -239,7 +292,7 @@ Usuários — Nova Adega
             {% if pagina > 1 %}
 
             <a
-                href="/usuarios/?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}"
+                href="/usuarios/?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}&busca={{ busca|urlencode }}"
                 class="btn-pagina"
             >
                 ← Anterior
@@ -247,11 +300,10 @@ Usuários — Nova Adega
 
             {% endif %}
 
-
             {% if pagina < total_paginas %}
 
             <a
-                href="/usuarios/?pagina={{ pagina + 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}"
+                href="/usuarios/?pagina={{ pagina + 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}&busca={{ busca|urlencode }}"
                 class="btn-pagina"
             >
                 Próxima →

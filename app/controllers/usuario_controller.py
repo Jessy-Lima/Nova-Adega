@@ -1,3 +1,4 @@
+
 # controllers/usuario_controller.py — Gerenciamento de usuários
 # Rotas acessíveis apenas por administradores.
 
@@ -17,21 +18,20 @@ templates = Jinja2Templates(directory="app/templates")
 
 # ============================================================
 # LISTAGEM
-# ============================================================
-
-# ============================================================
-# LISTAGEM
+# PESQUISA, ORDENAÇÃO E PAGINAÇÃO
 # ============================================================
 
 @router.get("/")
 def listar_usuarios(
     request: Request,
+    busca: str = "",
     pagina: int = 1,
     por_pagina: int = 14,
+    ordenar: str = "nome_asc",
     db: Session = Depends(get_db),
-    admin = Depends(get_admin)
+    admin=Depends(get_admin)
 ):
-    """Lista os usuários com opção de ordenação e paginação."""
+    """Lista os usuários com pesquisa, ordenação e paginação."""
 
     # Garante que a página seja válida
     if pagina < 1:
@@ -40,10 +40,7 @@ def listar_usuarios(
     # Limita a quantidade de registros por página
     por_pagina = max(1, min(por_pagina, 100))
 
-    # Opção selecionada no filtro
-    ordenar = request.query_params.get("ordenar", "nome_asc")
-
-    # Opções permitidas de ordenação
+    # OPÇÕES DE ORDENAÇÃO
     ordenacoes = {
         "nome_asc": Usuario.nome.asc(),
         "nome_desc": Usuario.nome.desc(),
@@ -59,17 +56,27 @@ def listar_usuarios(
         "recentes": Usuario.criando_em.desc()
     }
 
-    # Evita valores de ordenação inválidos
+    # Evita opções de ordenação inválidas
     if ordenar not in ordenacoes:
         ordenar = "nome_asc"
 
-    # Consulta os usuários
+    # CONSULTA DOS USUÁRIOS
     query = db.query(Usuario)
 
-    # Total de usuários
+    # PESQUISA POR NOME OU E-MAIL
+    if busca.strip():
+
+        termo = f"%{busca.strip()}%"
+
+        query = query.filter(
+            Usuario.nome.ilike(termo) |
+            Usuario.email.ilike(termo)
+        )
+
+    # TOTAL DE USUÁRIOS ENCONTRADOS
     total_usuarios = query.count()
 
-    # Calcula o total de páginas
+    # CALCULA O TOTAL DE PÁGINAS
     total_paginas = max(
         1,
         (total_usuarios + por_pagina - 1) // por_pagina
@@ -79,15 +86,19 @@ def listar_usuarios(
     if pagina > total_paginas:
         pagina = total_paginas
 
-    # Busca somente os usuários da página atual
+    # BUSCA OS USUÁRIOS DA PÁGINA ATUAL
     usuarios = (
         query
-        .order_by(ordenacoes[ordenar])
+        .order_by(
+            ordenacoes[ordenar],
+            Usuario.nome.asc()
+        )
         .offset((pagina - 1) * por_pagina)
         .limit(por_pagina)
         .all()
     )
 
+    # ENVIA OS DADOS PARA O HTML
     return templates.TemplateResponse(
         request,
         "usuarios/index.html",
@@ -95,13 +106,18 @@ def listar_usuarios(
             "request": request,
             "usuario": admin,
             "usuarios": usuarios,
+
+            "busca": busca,
             "ordenar": ordenar,
+
             "pagina": pagina,
             "por_pagina": por_pagina,
+
             "total_usuarios": total_usuarios,
             "total_paginas": total_paginas
         }
     )
+
 
 # ============================================================
 # CADASTRO
@@ -110,16 +126,17 @@ def listar_usuarios(
 @router.get("/novo")
 def form_novo_usuario(
     request: Request,
-    admin = Depends(get_admin)
+    admin=Depends(get_admin)
 ):
     """Exibe o formulário de cadastro de novo usuário."""
+
     return templates.TemplateResponse(
         request,
         "usuarios/form.html",
         {
             "request": request,
             "usuario": admin,
-            "editando": None  # sinaliza para o template que é criação
+            "editando": None
         }
     )
 
@@ -132,11 +149,11 @@ def criar_usuario(
     senha: str = Form(...),
     role: str = Form(...),
     db: Session = Depends(get_db),
-    admin = Depends(get_admin)
+    admin=Depends(get_admin)
 ):
     """Processa o formulário e cria o usuário no banco."""
 
-    # Verifica duplicidade de email
+    # Verifica duplicidade de e-mail
     existente = db.query(Usuario).filter(
         Usuario.email == email
     ).first()
@@ -150,14 +167,16 @@ def criar_usuario(
                 "usuario": admin,
                 "editando": None,
                 "erro": "Este e-mail já está cadastrado.",
-                # devolve os valores para não limpar o formulário
-                "valores": {"nome": nome, "email": email, "role": role}
+                "valores": {
+                    "nome": nome,
+                    "email": email,
+                    "role": role
+                }
             },
             status_code=400
         )
 
-    # Valida se o role enviado é um dos valores permitidos
-    # Evita que alguém manipule o formulário e envie um role inválido
+    # Valida o perfil
     if role not in ("admin", "operador"):
         return templates.TemplateResponse(
             request,
@@ -167,11 +186,16 @@ def criar_usuario(
                 "usuario": admin,
                 "editando": None,
                 "erro": "Perfil de acesso inválido.",
-                "valores": {"nome": nome, "email": email, "role": role}
+                "valores": {
+                    "nome": nome,
+                    "email": email,
+                    "role": role
+                }
             },
             status_code=400
         )
 
+    # Cria o novo usuário
     novo = Usuario(
         nome=nome,
         email=email,
@@ -182,7 +206,10 @@ def criar_usuario(
     db.add(novo)
     db.commit()
 
-    return RedirectResponse(url="/usuarios?criado=ok", status_code=302)
+    return RedirectResponse(
+        url="/usuarios?criado=ok",
+        status_code=302
+    )
 
 
 # ============================================================
@@ -194,13 +221,19 @@ def form_editar_usuario(
     usuario_id: int,
     request: Request,
     db: Session = Depends(get_db),
-    admin = Depends(get_admin)
+    admin=Depends(get_admin)
 ):
-    """Exibe o formulário preenchido com os dados atuais do usuário."""
-    editando = db.query(Usuario).filter(Usuario.id == usuario_id).first()
+    """Exibe o formulário preenchido com os dados atuais."""
+
+    editando = db.query(Usuario).filter(
+        Usuario.id == usuario_id
+    ).first()
 
     if not editando:
-        return RedirectResponse(url="/usuarios", status_code=302)
+        return RedirectResponse(
+            url="/usuarios",
+            status_code=302
+        )
 
     return templates.TemplateResponse(
         request,
@@ -208,7 +241,7 @@ def form_editar_usuario(
         {
             "request": request,
             "usuario": admin,
-            "editando": editando  # template detecta que é edição
+            "editando": editando
         }
     )
 
@@ -220,20 +253,26 @@ def editar_usuario(
     nome: str = Form(...),
     email: str = Form(...),
     role: str = Form(...),
-    senha: str = Form(""),   # opcional na edição — vazio = não altera
+    senha: str = Form(""),
     db: Session = Depends(get_db),
-    admin = Depends(get_admin)
+    admin=Depends(get_admin)
 ):
-    """Atualiza os dados do usuário. Senha só é alterada se preenchida."""
-    editando = db.query(Usuario).filter(Usuario.id == usuario_id).first()
+    """Atualiza os dados do usuário."""
+
+    editando = db.query(Usuario).filter(
+        Usuario.id == usuario_id
+    ).first()
 
     if not editando:
-        return RedirectResponse(url="/usuarios", status_code=302)
+        return RedirectResponse(
+            url="/usuarios",
+            status_code=302
+        )
 
-    # Verifica se o novo email já pertence a outro usuário
+    # Verifica se o e-mail já pertence a outro usuário
     conflito = db.query(Usuario).filter(
         Usuario.email == email,
-        Usuario.id != usuario_id  # ignora o próprio usuário
+        Usuario.id != usuario_id
     ).first()
 
     if conflito:
@@ -249,6 +288,7 @@ def editar_usuario(
             status_code=400
         )
 
+    # Valida o perfil
     if role not in ("admin", "operador"):
         return templates.TemplateResponse(
             request,
@@ -267,13 +307,16 @@ def editar_usuario(
     editando.email = email
     editando.role = role
 
-    # Só altera a senha se um novo valor foi enviado
+    # Altera a senha somente se uma nova foi informada
     if senha.strip():
         editando.senha_hash = hash_senha(senha)
 
     db.commit()
 
-    return RedirectResponse(url="/usuarios?editado=ok", status_code=302)
+    return RedirectResponse(
+        url="/usuarios?editado=ok",
+        status_code=302
+    )
 
 
 # ============================================================
@@ -284,21 +327,26 @@ def editar_usuario(
 def toggle_ativo(
     usuario_id: int,
     db: Session = Depends(get_db),
-    admin = Depends(get_admin)
+    admin=Depends(get_admin)
 ):
     """
     Alterna o status ativo/inativo do usuário.
-   
-    Preferimos desativar a deletar — mantemos o histórico
-    de quem criou registros no sistema.
-    Um admin não pode se desativar para não perder o acesso.
+
+    Mantém o histórico dos usuários cadastrados.
+    Um administrador não pode desativar a própria conta.
     """
-    usuario = db.query(Usuario).filter(Usuario.id == usuario_id).first()
+
+    usuario = db.query(Usuario).filter(
+        Usuario.id == usuario_id
+    ).first()
 
     if not usuario:
-        return RedirectResponse(url="/usuarios", status_code=302)
+        return RedirectResponse(
+            url="/usuarios",
+            status_code=302
+        )
 
-    # Proteção: admin não pode desativar a si mesmo
+    # Proteção: administrador não pode desativar a si mesmo
     if usuario.email == admin.get("sub"):
         return RedirectResponse(
             url="/usuarios?erro=autoproprio",
@@ -306,7 +354,10 @@ def toggle_ativo(
         )
 
     usuario.ativo = not usuario.ativo
+
     db.commit()
 
-    return RedirectResponse(url="/usuarios", status_code=302)
-
+    return RedirectResponse(
+        url="/usuarios",
+        status_code=302
+    )

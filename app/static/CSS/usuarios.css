@@ -1155,3 +1155,313 @@ html[data-tema="claro"] .usuarios-container .btn-pagina:hover {
         font-size: 24px;
     }
 }
+
+
+/* =========================================
+   NOVO FILTRO — USUÁRIOS
+   PADRÃO VISUAL DA TELA DE CLIENTES
+========================================= */
+
+.usuarios-container .usuarios-controles {
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 20px;
+
+    background: #1E1E1E;
+    border: 1px solid #363636;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+.usuarios-container .usuarios-filtro {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-end;
+
+    gap: 12px;
+}
+
+/* CAMPO DE BUSCA */
+
+.usuarios-container .campo-busca {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 7px;
+}
+
+.usuarios-container .campo-busca label {
+    color: #D6D3D1;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.usuarios-container .campo-busca input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    background: #171717;
+    color: #F9FAFB;
+
+    border: 1px solid #363636;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.usuarios-container .campo-busca input::placeholder {
+    color: #71717A;
+}
+
+.usuarios-container .campo-busca input:focus {
+    border-color: #FDE68A;
+
+    box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.10);
+}
+
+/* ORDENAÇÃO */
+
+.usuarios-container .campo-ordenacao {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.usuarios-container .campo-ordenacao label {
+    color: #D6D3D1;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.usuarios-container .campo-ordenacao select {
+    min-width: 175px;
+    height: 44px;
+
+    padding: 0 12px;
+
+    background: #171717;
+    color: #F9FAFB;
+
+    border: 1px solid rgba(253, 230, 138, 0.20);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.usuarios-container .campo-ordenacao select:hover,
+.usuarios-container .campo-ordenacao select:focus {
+    border-color: #FDE68A;
+}
+
+.usuarios-container .campo-ordenacao select option {
+    background: #1E1E1E;
+    color: #F9FAFB;
+}
+
+/* BOTÕES DO FILTRO */
+
+.usuarios-container .botoes-filtro {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+/* BOTÃO FILTRAR */
+
+.usuarios-container .btn-filtrar {
+    min-width: 110px;
+    height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 20px;
+
+    background: #FDE68A;
+    color: #121212;
+
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.usuarios-container .btn-filtrar:hover {
+    background: #FEF3C7;
+    border-color: #FEF3C7;
+
+    transform: translateY(-1px);
+}
+
+/* BOTÃO LIMPAR */
+
+.usuarios-container .btn-limpar {
+    min-width: 90px;
+    height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 16px;
+
+    box-sizing: border-box;
+
+    background: #27272A;
+    color: #F9FAFB;
+
+    border: 1px solid #3F3F46;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.usuarios-container .btn-limpar:hover {
+    background: #323236;
+    border-color: #FDE68A;
+    color: #FDE68A;
+}
+
+/* =========================================
+   TEMA CLARO — NOVO FILTRO
+========================================= */
+
+html[data-tema="claro"] .usuarios-container .usuarios-controles {
+    background: #FFFFFF;
+    border-color: #E5D5C5;
+}
+
+html[data-tema="claro"] .usuarios-container .campo-busca label,
+html[data-tema="claro"] .usuarios-container .campo-ordenacao label {
+    color: #5C5146;
+}
+
+html[data-tema="claro"] .usuarios-container .campo-busca input,
+html[data-tema="claro"] .usuarios-container .campo-ordenacao select {
+    background: #FFFFFF;
+    color: #29251F;
+    border-color: #D8C8B7;
+}
+
+html[data-tema="claro"] .usuarios-container .campo-busca input::placeholder {
+    color: #82766A;
+}
+
+html[data-tema="claro"] .usuarios-container .campo-ordenacao select option {
+    background: #FFFFFF;
+    color: #29251F;
+}
+
+html[data-tema="claro"] .usuarios-container .btn-limpar {
+    background: #F5F0E8;
+    color: #5C5146;
+    border-color: #E5D5C5;
+}
+
+html[data-tema="claro"] .usuarios-container .btn-limpar:hover {
+    background: #FFF5E9;
+    border-color: #C49A58;
+    color: #765000;
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .usuarios-container .usuarios-filtro {
+        flex-wrap: wrap;
+    }
+
+    .usuarios-container .campo-busca {
+        flex: 1 1 100%;
+    }
+
+    .usuarios-container .campo-ordenacao {
+        flex: 1;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .usuarios-container .usuarios-controles {
+        padding: 16px;
+        margin-bottom: 22px;
+    }
+
+    .usuarios-container .usuarios-filtro {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 14px;
+    }
+
+    .usuarios-container .campo-busca {
+        width: 100%;
+    }
+
+    .usuarios-container .campo-ordenacao {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .usuarios-container .campo-ordenacao select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .usuarios-container .botoes-filtro {
+        width: 100%;
+    }
+
+    .usuarios-container .btn-filtrar,
+    .usuarios-container .btn-limpar {
+        flex: 1;
+    }
+
+}
