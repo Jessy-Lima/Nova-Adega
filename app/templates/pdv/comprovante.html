@@ -10,43 +10,53 @@
 
     <style>
         /* =====================================================
-           VARIÁVEIS DE TEMA
+           VARIÁVEIS DO TEMA CLARO
         ===================================================== */
 
         :root {
             color-scheme: light;
 
-            --fundo: #F5F5F5;
+            --fundo: #FFFEF7;
             --card: #FFFFFF;
-            --texto: #27272A;
-            --texto-secundario: #52525B;
-            --dourado: #A16207;
-            --dourado-hover: #854D0E;
-            --borda: #E5E7EB;
-            --fundo-secundario: #F9FAFB;
-            --desconto: #15803D;
-            --botao-texto: #121212;
+            --texto: #3F3F46;
+            --texto-secundario: #71717A;
+
+            --dourado: #D4B85C;
+            --dourado-hover: #E8D28C;
+
+            --borda: #F3E8C2;
+            --fundo-secundario: #FFFDF3;
+
+            --desconto: #65A878;
+
+            --botao-fundo: #FDECC0;
+            --botao-texto: #5B4A22;
+            --botao-hover: #F9E3A1;
         }
 
         /* =====================================================
-           TEMA ESCURO
+           VARIÁVEIS DO TEMA ESCURO
         ===================================================== */
 
-        html[data-tema="escuro"],
-        body[data-tema="escuro"],
-        body.tema-escuro {
+        html[data-tema="escuro"] {
             color-scheme: dark;
 
             --fundo: #121212;
             --card: #1E1E1E;
             --texto: #F9FAFB;
             --texto-secundario: #A1A1AA;
+
             --dourado: #FDE68A;
             --dourado-hover: #FEF3C7;
+
             --borda: rgba(253, 230, 138, 0.15);
-            --fundo-secundario: #121212;
+            --fundo-secundario: #171717;
+
             --desconto: #86EFAC;
+
+            --botao-fundo: #FDE68A;
             --botao-texto: #121212;
+            --botao-hover: #FEF3C7;
         }
 
         /* =====================================================
@@ -73,33 +83,43 @@
             max-width: 700px;
             margin: 0 auto;
 
+            padding: 30px;
+
             background: var(--card);
 
             border: 1px solid var(--borda);
             border-radius: 18px;
 
-            padding: 30px;
-
             box-sizing: border-box;
         }
 
+        /* =====================================================
+           TÍTULOS
+        ===================================================== */
+
         h1 {
+            margin-top: 0;
+            margin-bottom: 25px;
+
             text-align: center;
 
             color: var(--dourado);
 
-            margin-top: 0;
-            margin-bottom: 25px;
+            font-size: 28px;
         }
 
         h2 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+
             color: var(--dourado);
 
             font-size: 18px;
-
-            margin-top: 30px;
-            margin-bottom: 15px;
         }
+
+        /* =====================================================
+           INFORMAÇÕES DA VENDA
+        ===================================================== */
 
         .informacoes {
             margin-bottom: 25px;
@@ -185,9 +205,8 @@
 
             background: var(--fundo-secundario);
 
-            border-radius: 14px;
-
             border: 1px solid var(--borda);
+            border-radius: 14px;
         }
 
         .pagamento {
@@ -218,9 +237,10 @@
 
             background: var(--fundo-secundario);
 
+            border: 1px solid var(--borda);
             border-radius: 12px;
 
-            border: 1px solid var(--borda);
+            line-height: 1.6;
         }
 
         /* =====================================================
@@ -244,7 +264,7 @@
 
             text-decoration: none;
 
-            background: var(--dourado);
+            background: var(--botao-fundo);
             color: var(--botao-texto);
 
             font-weight: bold;
@@ -254,7 +274,7 @@
 
         .botao:hover {
             transform: translateY(-2px);
-            filter: brightness(1.08);
+            background: var(--botao-hover);
         }
 
         /* =====================================================
@@ -269,6 +289,10 @@
 
             .comprovante {
                 padding: 20px;
+            }
+
+            h1 {
+                font-size: 23px;
             }
 
             .item,
@@ -292,7 +316,7 @@
         }
 
         /* =====================================================
-           IMPRESSÃO
+           IMPRESSÃO DO COMPROVANTE
         ===================================================== */
 
         @media print {
@@ -302,16 +326,20 @@
             }
 
             body {
+                padding: 0 !important;
+
                 background: #FFFFFF !important;
-                color: #000000 !important;
-                padding: 0;
+                color: #222222 !important;
             }
 
             .comprovante {
+                max-width: 100%;
+
                 background: #FFFFFF !important;
-                color: #000000 !important;
+                color: #222222 !important;
 
                 border: 1px solid #DDDDDD;
+                border-radius: 0;
                 box-shadow: none;
             }
 
@@ -319,21 +347,29 @@
             h2,
             .informacoes strong,
             .total-final {
-                color: #000000 !important;
+                color: #8A743A !important;
             }
 
             .pagamentos,
             .observacao {
                 background: #FFFFFF !important;
-                color: #000000 !important;
+                color: #222222 !important;
+            }
+
+            .pagamentos,
+            .observacao,
+            .item,
+            .totais,
+            .total-final {
+                border-color: #DDDDDD !important;
+            }
+
+            .desconto {
+                color: #387A48 !important;
             }
 
             .botoes {
                 display: none !important;
-            }
-
-            .desconto {
-                color: #000000 !important;
             }
         }
 
@@ -346,7 +382,9 @@
 
         <h1>Comprovante de Venda</h1>
 
-        <!-- INFORMAÇÕES DA VENDA -->
+        <!-- ====================================================
+             INFORMAÇÕES DA VENDA
+        ===================================================== -->
 
         <div class="informacoes">
 
@@ -373,7 +411,9 @@
 
         </div>
 
-        <!-- ITENS DA VENDA -->
+        <!-- ====================================================
+             ITENS DA VENDA
+        ===================================================== -->
 
         <h2>Itens da venda</h2>
 
@@ -402,7 +442,9 @@
 
         {% endfor %}
 
-        <!-- TOTAIS -->
+        <!-- ====================================================
+             TOTAIS
+        ===================================================== -->
 
         <div class="totais">
 
@@ -442,7 +484,9 @@
 
         </div>
 
-        <!-- PAGAMENTOS -->
+        <!-- ====================================================
+             PAGAMENTOS
+        ===================================================== -->
 
         <div class="pagamentos">
 
@@ -514,7 +558,9 @@
 
         </div>
 
-        <!-- OBSERVAÇÃO -->
+        <!-- ====================================================
+             OBSERVAÇÃO
+        ===================================================== -->
 
         {% if venda.observacao %}
 
@@ -530,7 +576,9 @@
 
         {% endif %}
 
-        <!-- BOTÕES -->
+        <!-- ====================================================
+             BOTÕES
+        ===================================================== -->
 
         <div class="botoes">
 
@@ -546,7 +594,9 @@
 
     </div>
 
-    <!-- IDENTIFICAÇÃO DO TEMA -->
+    <!-- ====================================================
+         IDENTIFICAÇÃO DO TEMA
+    ===================================================== -->
 
     <script>
         (function () {
