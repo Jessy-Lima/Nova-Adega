@@ -592,76 +592,71 @@
     background: var(--cat-dourado);
     border-color: var(--cat-dourado);
 }
-
 /* =========================================================
-   FORMULÁRIO DE CATEGORIA
+   FORMULÁRIO DE CATEGORIA — MAIS COMPACTO
 ========================================================= */
 
 .form-categoria {
     width: 100%;
-    max-width: 1120px;
-    margin: 100px auto 0;
-    padding: 26px 46px 66px;
+    max-width: 650px;
+    margin: 30px auto 0;
+    padding: 22px 25px;
     box-sizing: border-box;
 
     background: var(--cat-card);
     border: 1px solid var(--cat-borda);
-    border-radius: 14px;
+    border-radius: 12px;
 
-    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .10);
 }
 
 .form-titulo {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
     color: var(--cat-dourado);
-    font-size: 30px;
+    font-size: 21px;
     font-weight: 700;
 }
 
 .categoria-form {
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    gap: 14px;
 }
-
-/* GRUPO DO CAMPO */
 
 .form-grupo {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 6px;
 }
 
 .form-grupo label {
     color: var(--cat-texto);
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 600;
 }
-
-/* CAMPOS */
 
 .form-grupo input,
 .form-grupo select,
 .form-grupo textarea {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
+    min-height: 38px;
+    padding: 8px 11px;
     box-sizing: border-box;
 
     background: var(--cat-campo);
     border: 1px solid var(--cat-borda);
-    border-radius: 8px;
+    border-radius: 7px;
 
     color: var(--cat-texto);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
 
     outline: none;
     transition: .2s ease;
 }
 
 .form-grupo textarea {
-    min-height: 110px;
+    min-height: 75px;
     resize: vertical;
 }
 
@@ -677,14 +672,11 @@
     box-shadow: 0 0 0 3px rgba(253, 230, 138, .10);
 }
 
-/* BOTÕES */
-
 .form-botoes {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 2px;
+    gap: 9px;
 }
 
 .btn-salvar,
@@ -693,12 +685,12 @@
     align-items: center;
     justify-content: center;
 
-    min-height: 46px;
-    padding: 0 22px;
+    min-height: 36px;
+    padding: 0 17px;
 
-    border-radius: 8px;
+    border-radius: 7px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 
     text-decoration: none;
@@ -730,6 +722,22 @@
     background: #202022;
 }
 
+/* Responsividade */
+@media (max-width: 600px) {
+    .form-categoria {
+        padding: 18px 15px;
+        margin-top: 20px;
+    }
+
+    .form-botoes {
+        flex-direction: column;
+    }
+
+    .btn-salvar,
+    .btn-cancelar {
+        width: 100%;
+    }
+}
 /* =========================================================
    PRODUTOS VINCULADOS
 ========================================================= */

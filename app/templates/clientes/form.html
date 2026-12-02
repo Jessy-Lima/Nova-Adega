@@ -1,26 +1,17 @@
+
 {% extends "base.html" %}
 
-
 {% block title %}
-
     {% if editando %}
         Editar Cliente — Nova Adega
     {% else %}
         Novo Cliente — Nova Adega
     {% endif %}
-
 {% endblock %}
-
 
 {% block styles %}
-
-<link
-    rel="stylesheet"
- href="/static/CSS/cliente-form.css?v=99"
->
-
+<link rel="stylesheet" href="/static/CSS/cliente-form.css?v=101">
 {% endblock %}
-
 
 {% block content %}
 
@@ -28,104 +19,33 @@
 
     <div class="cliente-form-card">
 
-
-        <!-- =========================================
-             CABEÇALHO
-        ========================================== -->
-
+        <!-- TÍTULO -->
         <div class="cliente-form-header">
-
-            <div class="cliente-form-icon">
-                👤
-            </div>
-
-            <div>
-
-                {% if editando %}
-
-                    <h1>
-                        Editar cliente
-                    </h1>
-
-                    <p>
-                        Atualize as informações deste cliente.
-                    </p>
-
-                {% else %}
-
-                    <h1>
-                        Novo cliente
-                    </h1>
-
-                    <p>
-                        Cadastre um novo cliente no sistema.
-                    </p>
-
-                {% endif %}
-
-            </div>
-
+            {% if editando %}
+                <h1>Editar cliente</h1>
+                <p>Atualize as informações deste cliente.</p>
+            {% else %}
+                <h1>Novo cliente</h1>
+                <p>Cadastre um novo cliente no sistema.</p>
+            {% endif %}
         </div>
 
-
-        <!-- =========================================
-             FORMULÁRIO
-        ========================================== -->
-
+        <!-- FORMULÁRIO -->
         <form
             class="cliente-form-box"
-
             {% if editando %}
-
                 action="/clientes/{{ editando.id }}/editar"
-
             {% else %}
-
                 action="/clientes/novo"
-
             {% endif %}
-
             method="post"
         >
 
-
-            <!-- =====================================
-                 TÍTULO DA SEÇÃO
-            ====================================== -->
-
-            <div class="cliente-section-title">
-
-                <div class="cliente-section-line"></div>
-
-                <div>
-
-                    <h2>
-                        Dados do cliente
-                    </h2>
-
-                    <p>
-                        Preencha as informações abaixo.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- =====================================
-                 NOME
-            ====================================== -->
-
+            <!-- NOME -->
             <div class="cliente-field">
-
                 <label for="nome">
-
                     Nome
-
-                    <span class="cliente-required">
-                        *
-                    </span>
-
+                    <span class="cliente-required">*</span>
                 </label>
 
                 <input
@@ -137,24 +57,13 @@
                     maxlength="150"
                     required
                 >
-
             </div>
 
-
-            <!-- =====================================
-                 TELEFONE
-            ====================================== -->
-
+            <!-- TELEFONE -->
             <div class="cliente-field">
-
                 <label for="telefone">
-
                     Telefone
-
-                    <span class="cliente-optional">
-                        opcional
-                    </span>
-
+                    <span class="cliente-optional">Opcional</span>
                 </label>
 
                 <input
@@ -165,89 +74,50 @@
                     placeholder="Ex.: (11) 99999-9999"
                     maxlength="20"
                 >
-
             </div>
 
-
-            <!-- =====================================
-                 CLIENTE ASSOCIADO
-            ====================================== -->
-
+            <!-- CLIENTE ASSOCIADO -->
             <div class="cliente-associated">
 
                 <div class="cliente-associated-info">
-
-                    <div class="cliente-associated-icon">
-                        ⭐
-                    </div>
-
-                    <div>
-
-                        <strong>
-                            Cliente associado
-                        </strong>
-
-                        <p>
-                            Clientes associados recebem o desconto
-                            configurado no sistema.
-                        </p>
-
-                    </div>
-
+                    <strong>Cliente associado</strong>
+                    <p>
+                        Clientes associados recebem o desconto
+                        configurado no sistema.
+                    </p>
                 </div>
 
-
-                <label class="cliente-switch">
-
+                <label class="cliente-switch" for="is_associado">
                     <input
                         type="checkbox"
                         id="is_associado"
                         name="is_associado"
                         value="true"
-
                         {% if editando and editando.is_associado %}
                             checked
                         {% endif %}
                     >
-
                     <span class="cliente-slider"></span>
-
                 </label>
 
             </div>
 
-
-            <!-- =====================================
-                 BOTÕES
-            ====================================== -->
-
+            <!-- BOTÕES -->
             <div class="cliente-form-actions">
 
-                <a
-                    href="/clientes"
-                    class="cliente-btn-cancel"
-                >
+                <a href="/clientes" class="cliente-btn-cancel">
                     Cancelar
                 </a>
 
-
-                <button
-                    type="submit"
-                    class="cliente-btn-save"
-                >
-
-                    <span>✓</span>
-
+                <button type="submit" class="cliente-btn-save">
                     {% if editando %}
                         Salvar alterações
                     {% else %}
                         Cadastrar cliente
                     {% endif %}
-
                 </button>
 
             </div>
-
 
         </form>
 
