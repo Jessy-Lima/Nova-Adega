@@ -868,3 +868,107 @@ a.voltar:hover {
     color: #FDE68A !important; 
     transform: translateX(-3px) !important; 
 }
+
+/* =========================================================
+   PAGINAÇÃO
+   PADRÃO: DISCRETO E MINIMALISTA
+========================================================= */
+
+.paginacao {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    margin-top: 22px;
+}
+
+
+/* INFORMAÇÕES */
+
+.info-paginacao {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.info-paginacao p {
+
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.info-paginacao strong {
+
+    color: #9CA3AF;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* BOTÕES */
+
+.botoes-paginacao {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+.btn-pagina {
+
+    min-width: 110px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 14px;
+
+    border: 1px solid #3A3A3A;
+    border-radius: 8px;
+
+    background: #242424;
+    color: #D1D5DB;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+
+.btn-pagina:hover {
+
+    border-color: #FDE68A;
+
+    color: #FDE68A;
+
+    background: rgba(253, 230, 138, 0.05);
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+
+    .paginacao {
+
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

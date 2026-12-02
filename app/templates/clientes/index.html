@@ -5,7 +5,7 @@ Clientes — Nova Adega
 {% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="/static/CSS/clientes-lista.css?v=5">
+<link rel="stylesheet" href="/static/CSS/clientes-lista.css?v=6">
 {% endblock %}
 
 {% block content %}
@@ -217,48 +217,32 @@ Clientes — Nova Adega
 
     </section>
 
-
-    <!-- PAGINAÇÃO -->
     {% if total_clientes > 0 %}
-
     <div class="paginacao">
 
         <div class="info-paginacao">
-
-            <p>
-                Total de clientes: {{ total_clientes }}
-            </p>
-
-            <p>
-                Página {{ pagina }} de {{ total_paginas }}
-            </p>
-
+            <p>Total de clientes: <strong>{{ total_clientes }}</strong></p>
+            <p>Página <strong>{{ pagina }}</strong> de <strong>{{ total_paginas }}</strong></p>
         </div>
 
         <div class="botoes-paginacao">
 
             {% if pagina > 1 %}
-
             <a href="/clientes?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca }}{% endif %}"
                 class="btn-pagina">
                 ← Anterior
             </a>
-
             {% endif %}
-
 
             {% if pagina < total_paginas %} <a
                 href="/clientes?pagina={{ pagina + 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca }}{% endif %}"
                 class="btn-pagina">
                 Próxima →
                 </a>
-
                 {% endif %}
 
         </div>
-
     </div>
-
     {% endif %}
 
 </main>
