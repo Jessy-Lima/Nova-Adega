@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}
@@ -45,7 +44,7 @@ Clientes — Nova Adega
     {% endif %}
 
 
-       <!-- BUSCA E ORDENAÇÃO -->
+    <!-- BUSCA E ORDENAÇÃO -->
     <section class="filtros">
 
         <form method="get" action="/clientes">
@@ -54,13 +53,7 @@ Clientes — Nova Adega
             <div class="campo">
                 <label for="busca">Buscar cliente</label>
 
-                <input
-                    type="text"
-                    id="busca"
-                    name="busca"
-                    placeholder="Buscar por nome..."
-                    value="{{ busca }}"
-                >
+                <input type="text" id="busca" name="busca" placeholder="Buscar por nome..." value="{{ busca }}">
             </div>
 
             <!-- ORDENAÇÃO -->
@@ -70,28 +63,20 @@ Clientes — Nova Adega
                     Ordenar por:
                 </label>
 
-                <select
-                    name="ordenar"
-                    id="ordenar"
-                    onchange="this.form.submit()"
-                >
-                    <option value="nome_az"
-                        {% if ordenar == 'nome_az' %}selected{% endif %}>
+                <select name="ordenar" id="ordenar" onchange="this.form.submit()">
+                    <option value="nome_az" {% if ordenar=='nome_az' %}selected{% endif %}>
                         Nome A–Z
                     </option>
 
-                    <option value="nome_za"
-                        {% if ordenar == 'nome_za' %}selected{% endif %}>
+                    <option value="nome_za" {% if ordenar=='nome_za' %}selected{% endif %}>
                         Nome Z–A
                     </option>
 
-                    <option value="ativos"
-                        {% if ordenar == 'ativos' %}selected{% endif %}>
+                    <option value="ativos" {% if ordenar=='ativos' %}selected{% endif %}>
                         Ativos primeiro
                     </option>
 
-                    <option value="inativos"
-                        {% if ordenar == 'inativos' %}selected{% endif %}>
+                    <option value="inativos" {% if ordenar=='inativos' %}selected{% endif %}>
                         Inativos primeiro
                     </option>
                 </select>
@@ -183,19 +168,14 @@ Clientes — Nova Adega
 
                         <div class="acoes">
 
-                            <a
-                                href="/clientes/{{ c.id }}/editar"
-                                class="btn-editar"
-                            >
+                            <a href="/clientes/{{ c.id }}/editar" class="btn-editar">
                                 Editar
                             </a>
 
-                            <form
-                                action="/clientes/{{ c.id }}/toggle-ativo"
-                                method="post"
-                            >
+                            <form action="/clientes/{{ c.id }}/toggle-ativo" method="post">
 
-                                <button type="submit" class="btn-status">
+                                <button type="submit"
+                                    class="btn-status {{ 'btn-desativar' if c.ativo else 'btn-ativar' }}">
                                     {{ "Desativar" if c.ativo else "Ativar" }}
                                 </button>
 
@@ -259,26 +239,21 @@ Clientes — Nova Adega
 
             {% if pagina > 1 %}
 
-            <a
-                href="/clientes?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca }}{% endif %}"
-                class="btn-pagina"
-            >
+            <a href="/clientes?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca }}{% endif %}"
+                class="btn-pagina">
                 ← Anterior
             </a>
 
             {% endif %}
 
 
-            {% if pagina < total_paginas %}
-
-            <a
+            {% if pagina < total_paginas %} <a
                 href="/clientes?pagina={{ pagina + 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca }}{% endif %}"
-                class="btn-pagina"
-            >
+                class="btn-pagina">
                 Próxima →
-            </a>
+                </a>
 
-            {% endif %}
+                {% endif %}
 
         </div>
 

@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}
@@ -65,13 +64,7 @@ Categorias — Nova Adega
                 Buscar categoria
             </label>
 
-            <input
-                type="text"
-                id="busca"
-                name="busca"
-                placeholder="Buscar por nome..."
-                value="{{ busca }}"
-            >
+            <input type="text" id="busca" name="busca" placeholder="Buscar por nome..." value="{{ busca }}">
 
         </div>
 
@@ -85,23 +78,19 @@ Categorias — Nova Adega
 
             <select name="ordenar" id="ordenar">
 
-                <option value="nome_az"
-                    {{ 'selected' if ordenar == 'nome_az' else '' }}>
+                <option value="nome_az" {{ 'selected' if ordenar=='nome_az' else '' }}>
                     Nome (A–Z)
                 </option>
 
-                <option value="nome_za"
-                    {{ 'selected' if ordenar == 'nome_za' else '' }}>
+                <option value="nome_za" {{ 'selected' if ordenar=='nome_za' else '' }}>
                     Nome (Z–A)
                 </option>
 
-                <option value="mais_produtos"
-                    {{ 'selected' if ordenar == 'mais_produtos' else '' }}>
+                <option value="mais_produtos" {{ 'selected' if ordenar=='mais_produtos' else '' }}>
                     Mais produtos ativos
                 </option>
 
-                <option value="menos_produtos"
-                    {{ 'selected' if ordenar == 'menos_produtos' else '' }}>
+                <option value="menos_produtos" {{ 'selected' if ordenar=='menos_produtos' else '' }}>
                     Menos produtos ativos
                 </option>
 
@@ -184,18 +173,13 @@ Categorias — Nova Adega
 
                             <div class="acoes">
 
-                                <a
-                                    href="/categorias/{{ c.id }}/editar"
-                                    class="btn-editar"
-                                >
+                                <a href="/categorias/{{ c.id }}/editar" class="btn-editar">
                                     Editar
                                 </a>
 
-                                <form
-                                    action="/categorias/{{ c.id }}/toggle-ativo"
-                                    method="post"
-                                >
-                                    <button type="submit" class="btn-status">
+                                <form action="/categorias/{{ c.id }}/toggle-ativo" method="post">
+                                    <button type="submit"
+                                        class="btn-status {{ 'btn-desativar' if c.ativo else 'btn-ativar' }}">
                                         {{ "Desativar" if c.ativo else "Ativar" }}
                                     </button>
                                 </form>
@@ -268,18 +252,12 @@ Categorias — Nova Adega
 
                 <div class="categoria-acoes-mobile">
 
-                    <a
-                        href="/categorias/{{ c.id }}/editar"
-                        class="btn-editar"
-                    >
+                    <a href="/categorias/{{ c.id }}/editar" class="btn-editar">
                         Editar
                     </a>
 
-                    <form
-                        action="/categorias/{{ c.id }}/toggle-ativo"
-                        method="post"
-                    >
-                        <button type="submit" class="btn-status">
+                    <form action="/categorias/{{ c.id }}/toggle-ativo" method="post">
+                        <button type="submit" class="btn-status {{ 'btn-desativar' if c.ativo else 'btn-ativar' }}">
                             {{ "Desativar" if c.ativo else "Ativar" }}
                         </button>
                     </form>
@@ -320,16 +298,17 @@ Categorias — Nova Adega
         <div>
 
             {% if pagina > 1 %}
-            <a href="/categorias?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca | urlencode }}{% endif %}">
+            <a
+                href="/categorias?pagina={{ pagina - 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca | urlencode }}{% endif %}">
                 ← Anterior
             </a>
             {% endif %}
 
-            {% if pagina < total_paginas %}
-            <a href="/categorias?pagina={{ pagina + 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca | urlencode }}{% endif %}">
+            {% if pagina < total_paginas %} <a
+                href="/categorias?pagina={{ pagina + 1 }}&por_pagina={{ por_pagina }}&ordenar={{ ordenar }}{% if busca %}&busca={{ busca | urlencode }}{% endif %}">
                 Próxima →
-            </a>
-            {% endif %}
+                </a>
+                {% endif %}
 
         </div>
 
