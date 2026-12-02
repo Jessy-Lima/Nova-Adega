@@ -593,67 +593,81 @@
     border-color: var(--cat-dourado);
 }
 
-
 /* =========================================================
    FORMULÁRIO DE CATEGORIA
 ========================================================= */
 
 .form-categoria {
     width: 100%;
-    max-width: 650px;
-    margin: 0 auto;
-    padding: 28px;
+    max-width: 1120px;
+    margin: 100px auto 0;
+    padding: 26px 46px 66px;
     box-sizing: border-box;
+
     background: var(--cat-card);
     border: 1px solid var(--cat-borda);
-    border-radius: 12px;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
 }
 
 .form-titulo {
-    margin: 0 0 25px;
+    margin: 0 0 12px;
     color: var(--cat-dourado);
-    font-size: 22px;
+    font-size: 30px;
     font-weight: 700;
 }
 
 .categoria-form {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 26px;
 }
+
+/* GRUPO DO CAMPO */
 
 .form-grupo {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
 }
 
 .form-grupo label {
     color: var(--cat-texto);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
+
+/* CAMPOS */
 
 .form-grupo input,
 .form-grupo select,
 .form-grupo textarea {
     width: 100%;
-    min-height: 42px;
-    padding: 10px 12px;
+    min-height: 48px;
+    padding: 12px 14px;
     box-sizing: border-box;
+
     background: var(--cat-campo);
     border: 1px solid var(--cat-borda);
     border-radius: 8px;
+
     color: var(--cat-texto);
     font-family: inherit;
     font-size: 14px;
+
     outline: none;
     transition: .2s ease;
 }
 
 .form-grupo textarea {
-    min-height: 100px;
+    min-height: 110px;
     resize: vertical;
+}
+
+.form-grupo input::placeholder,
+.form-grupo textarea::placeholder {
+    color: #71717A;
 }
 
 .form-grupo input:focus,
@@ -663,11 +677,14 @@
     box-shadow: 0 0 0 3px rgba(253, 230, 138, .10);
 }
 
+/* BOTÕES */
+
 .form-botoes {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 5px;
+    gap: 12px;
+    margin-top: 2px;
 }
 
 .btn-salvar,
@@ -675,12 +692,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
-    padding: 0 18px;
+
+    min-height: 46px;
+    padding: 0 22px;
+
     border-radius: 8px;
     font-family: inherit;
     font-size: 13px;
     font-weight: 700;
+
     text-decoration: none;
     cursor: pointer;
     transition: .2s ease;
@@ -695,6 +715,7 @@
 .btn-salvar:hover {
     background: #FACC15;
     border-color: #FACC15;
+    transform: translateY(-1px);
 }
 
 .btn-cancelar {
@@ -706,8 +727,8 @@
 .btn-cancelar:hover {
     color: var(--cat-dourado);
     border-color: var(--cat-dourado);
+    background: #202022;
 }
-
 
 /* =========================================================
    PRODUTOS VINCULADOS
