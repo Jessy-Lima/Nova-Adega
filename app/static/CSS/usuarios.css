@@ -640,3 +640,21 @@ html[data-tema="claro"] main.page-wrapper .form-usuario .btn-salvar {
     color: #3D2B0B !important;
     border: 1px solid #E8C95E !important;
 }
+
+/* =========================================================
+   FUNCIONÁRIOS — BOTÃO DESATIVAR NO TEMA CLARO
+   Padrão igual ao Produtos, Clientes e Categorias
+========================================================= */
+
+html[data-tema="claro"] .btn-desativar {
+    background: #FDE68A;
+    border-color: #FDE68A;
+    color: #121212;
+}
+
+html[data-tema="claro"] .btn-desativar:hover {
+    background: #FEF3C7;
+    border-color: #FEF3C7;
+    color: #121212;
+    transform: translateY(-1px);
+}

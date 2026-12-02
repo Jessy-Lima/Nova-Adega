@@ -966,20 +966,40 @@ html[data-tema="claro"] .btn-editar:hover {
     color: #5C3514;
 }
 
+/* =========================================================
+   BOTÃO DESATIVAR / ATIVAR — MODO CLARO
+========================================================= */
+
 html[data-tema="claro"] .btn-status {
     background: #FFFFFF;
-
     border-color: #D8C8B7;
     color: #5C5146;
 }
 
 html[data-tema="claro"] .btn-status:hover {
     background: #FFF5E9;
-
     border-color: #C49A58;
     color: #765000;
 }
 
+/* =========================================================
+   BOTÃO DESATIVAR — MODO CLARO
+   PADRÃO IGUAL AO BOTÃO DA TELA PRODUTOS
+========================================================= */
+
+html[data-tema="claro"] .btn-status.btn-desativar {
+    background: #FDE68A;
+    border-color: #FDE68A;
+    color: #121212;
+}
+
+html[data-tema="claro"] .btn-status.btn-desativar:hover {
+    background: #FEF3C7;
+    border-color: #FEF3C7;
+    color: #121212;
+
+    transform: translateY(-1px);
+}
 
 /* =========================================================
    PAGINAÇÃO — MODO CLARO
