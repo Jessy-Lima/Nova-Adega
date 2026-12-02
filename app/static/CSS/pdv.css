@@ -2470,3 +2470,49 @@ html[data-tema="claro"] .produto-card-estoque {
     color: #704214 !important;
     border: 1px solid #E8C49D !important;
 }
+
+/* =========================================
+   BOTÃO PRÓXIMA — PAGINAÇÃO DOS PRODUTOS
+========================================= */
+
+/* MODO ESCURO */
+html[data-tema="escuro"] .paginacao-produtos .btn-proxima {
+    background-color: #2a2a2a !important;
+    color: #fde694 !important;
+    border: 1px solid #fde694 !important;
+}
+
+html[data-tema="escuro"] .paginacao-produtos .btn-proxima:hover {
+    background-color: #F9D96A !important;
+    color: #121212 !important;
+    border-color: #7f7961 !important;
+}
+
+/* MODO CLARO */
+html[data-tema="claro"] .paginacao-produtos .btn-proxima {
+    background-color: #FDE68A !important;
+    color: #252525 !important;
+    border: 1px solid #D8B84E !important;
+}
+
+html[data-tema="claro"] .paginacao-produtos .btn-proxima:hover {
+    background-color: #F9D96A !important;
+    color: #252525 !important;
+    border-color: #B38A25 !important;
+}
+
+/* =========================================
+   BOTÃO PRÓXIMA — PAGINAÇÃO DOS PRODUTOS
+========================================= */
+
+.paginacao-produtos .btn-proxima {
+    background-color: #FDE68A !important;
+    color: #252525 !important;
+    border: 1px solid #D8B84E !important;
+}
+
+.paginacao-produtos .btn-proxima:hover {
+    background-color: #FEF3C7 !important;
+    color: #252525 !important;
+    border-color: #B38A25 !important;
+}

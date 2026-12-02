@@ -6,7 +6,7 @@ PDV — Nova Adega
 {% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="/static/CSS/pdv.css?v=13">
+<link rel="stylesheet" href="/static/CSS/pdv.css?v=14">
 {% endblock %}
 
 {% block content %}
@@ -145,7 +145,7 @@ PDV — Nova Adega
 
                     {% if pagina < total_paginas %}
                     <a
-                        class="btn-paginacao"
+                        class="btn-paginacao btn-proxima"
                         href="/pdv/?pagina={{ pagina + 1 }}&busca={{ busca|urlencode }}&ordenar={{ ordenar }}"
                     >
                         Próxima →
