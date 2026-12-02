@@ -695,3 +695,19 @@ html[data-tema="claro"] .historico-filtro select:focus {
         min-width: 0;
     }
 }
+
+/* =========================================
+   BOTÃO PRÓXIMA — HISTÓRICO DE VENDAS
+========================================= */
+
+.historico-paginacao-botoes .historico-btn-pagina.proxima {
+    background-color: #2a2a2a !important;
+    color: #FDE68A !important;
+    border: 1px solid #FDE68A !important;
+}
+
+.historico-paginacao-botoes .historico-btn-pagina.proxima:hover {
+    background-color: #FDE68A !important;
+    color: #121212 !important;
+    border-color: #545142 !important;
+}
