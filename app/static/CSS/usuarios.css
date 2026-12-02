@@ -1,8 +1,10 @@
+/* =========================================
+   PÁGINA DE USUÁRIOS — NOVA ADEGA
+   ========================================= */
 
-/* ==========================================
-   NOVA ADEGA - CADASTRO DE USUÁRIOS
-   Padrão visual da tela de Produtos
-========================================== */
+/* =========================================
+   VARIÁVEIS
+   ========================================= */
 
 :root {
     --usuario-fundo: #111111;
@@ -16,13 +18,20 @@
     --usuario-preto: #000000;
 }
 
-/* ==========================================
+
+/* =========================================
    CONTAINER PRINCIPAL
-========================================== */
+========================================= */
+
+.container {
+    width: min(1500px, calc(100% - 40px));
+    margin: 35px auto;
+    color: var(--usuario-texto);
+}
 
 main.container {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1500px;
     min-height: calc(100vh - 140px);
     margin: 0 auto;
     padding: 35px 34px 45px;
@@ -34,101 +43,515 @@ main.container {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ==========================================
-   ÁREA DO FORMULÁRIO
-========================================== */
 
-.form-usuario {
-    width: 100%;
+/* =========================================
+   TÍTULO E DESCRIÇÃO
+========================================= */
+
+.titulo-pagina {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    margin-bottom: 28px;
 }
 
-/* ==========================================
-   TÍTULO
-========================================== */
+.titulo-pagina h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.titulo-pagina p {
+    margin: 0;
+    color: var(--usuario-secundario);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   BOTÃO NOVO USUÁRIO
+========================================= */
+
+.btn-novo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    background: #FDE68A;
+    color: #000000;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-novo:hover {
+    background: #fff0b2;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   TABELA DE USUÁRIOS
+========================================= */
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #303030;
+    border-radius: 12px;
+
+    background: #181818;
+}
+
+.tabela-container table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-container thead {
+    background: #222222;
+}
+
+.tabela-container th {
+    padding: 16px 20px;
+
+    color: #FDE68A;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #383838;
+}
+
+.tabela-container td {
+    padding: 16px 20px;
+
+    color: #e5e5e5;
+
+    font-size: 14px;
+
+    border-bottom: 1px solid #303030;
+}
+
+.tabela-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-container tbody tr:hover {
+    background: #202020;
+}
+
+
+/* =========================================
+   PERFIL DO USUÁRIO
+========================================= */
+
+.perfil {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    background: #FDE68A;
+    color: #000000;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.ativo {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.status.inativo {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+
+/* =========================================
+   AÇÕES DO USUÁRIO
+========================================= */
+
+.acoes-usuario {
+    white-space: nowrap;
+}
+
+.acoes-usuario a,
+.acoes-usuario button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 7px 12px;
+
+    margin: 2px;
+}
+
+
+/* =========================================
+   BOTÃO EDITAR
+   PADRÃO PRODUTOS
+========================================= */
+
+.acoes-usuario .btn-editar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 14px;
+
+    background: transparent;
+    color: #FDE68A;
+
+    border: 1px solid #FDE68A;
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.acoes-usuario .btn-editar:hover {
+    background: #FDE68A;
+    color: #121212;
+    border-color: #FDE68A;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   BOTÕES ATIVAR / DESATIVAR
+   PADRÃO CLIENTES / PRODUTOS
+========================================= */
+
+.btn-desativar,
+.btn-ativar {
+    width: 110px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* DESATIVAR */
+
+.btn-desativar {
+    background: #242424;
+    color: #D1D5DB;
+    border: 1px solid #3A3A3A;
+}
+
+.btn-desativar:hover {
+    background: #121212;
+    border-color: #FDE68A;
+    color: #FDE68A;
+
+    transform: translateY(-1px);
+}
+
+
+/* ATIVAR */
+
+.btn-ativar {
+    background: #242424;
+    color: #D1D5DB;
+    border: 1px solid #3A3A3A;
+}
+
+.btn-ativar:hover {
+    background: #121212;
+    border-color: #FDE68A;
+    color: #FDE68A;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   TABELA VAZIA
+========================================= */
+
+.tabela-vazia {
+    padding: 30px !important;
+
+    text-align: center;
+
+    color: #a3a3a3 !important;
+}
+
+
+/* =========================================
+   FILTRO / ORDENAÇÃO
+========================================= */
+
+.usuarios-controles {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    margin-bottom: 18px;
+}
+
+.usuarios-filtro {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.usuarios-filtro label {
+    color: #d6d3d1;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.usuarios-filtro select {
+    min-width: 175px;
+
+    padding: 9px 30px 9px 12px;
+
+    background-color: #171717;
+    color: #f9fafb;
+
+    border: 1px solid rgba(253, 230, 138, 0.2);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-family: inherit;
+
+    cursor: pointer;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.usuarios-filtro select:hover {
+    border-color: rgba(253, 230, 138, 0.55);
+}
+
+.usuarios-filtro select:focus {
+    border-color: #fde68a;
+
+    box-shadow:
+        0 0 0 2px rgba(253, 230, 138, 0.12);
+}
+
+.usuarios-filtro select option {
+    background-color: #1e1e1e;
+    color: #f9fafb;
+}
+
+
+/* =========================================
+   ÁREA DO FORMULÁRIO
+========================================= */
+
+.form-usuario {
+    width: min(650px, 100%);
+
+    margin: 8px auto 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px;
+
+    background: #181818;
+
+    border: 1px solid #303030;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   TÍTULO DO FORMULÁRIO
+========================================= */
 
 .form-titulo {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .form-titulo h1 {
+    margin: 0 0 10px;
+
     color: var(--usuario-texto);
+
     font-size: 30px;
     font-weight: bold;
+
     line-height: 1.2;
-    margin: 0 0 10px;
 }
 
 .form-titulo p {
-    color: var(--usuario-secundario);
-    font-size: 16px;
-    line-height: 1.5;
     margin: 0;
+
+    color: var(--usuario-secundario);
+
+    font-size: 14px;
+    line-height: 1.6;
 }
 
-/* ==========================================
-   CARTÃO DO FORMULÁRIO
-========================================== */
+
+/* =========================================
+   CARTÃO INTERNO DO FORMULÁRIO
+========================================= */
 
 .usuario-form {
     width: 100%;
+
     display: flex;
     flex-direction: column;
-    gap: 22px;
+
+    gap: 20px;
 
     padding: 32px;
 
     background-color: var(--usuario-card);
+
     border: 1px solid var(--usuario-borda);
     border-radius: 18px;
 
     box-sizing: border-box;
 }
 
-/* ==========================================
-   GRUPOS DOS CAMPOS
-========================================== */
 
+/* =========================================
+   GRUPOS DOS CAMPOS
+========================================= */
+
+.form-grupo,
 .usuario-form .form-grupo {
     width: 100%;
+
     display: flex;
     flex-direction: column;
-    gap: 9px;
+
+    gap: 8px;
 
     min-width: 0;
 }
 
-/* ==========================================
-   RÓTULOS
-========================================== */
 
+/* =========================================
+   RÓTULOS
+========================================= */
+
+.form-grupo label,
 .usuario-form .form-grupo label {
     color: var(--usuario-amarelo);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.usuario-form .form-grupo label {
     font-size: 15px;
     font-weight: bold;
 }
 
-/* TEXTO AUXILIAR DA SENHA */
-
+.form-grupo label span,
 .usuario-form .form-grupo label span {
     color: var(--usuario-secundario);
+
     font-size: 12px;
-    font-weight: normal;
+    font-weight: 400;
 }
 
-/* ==========================================
-   CAMPOS DE ENTRADA
-========================================== */
 
+/* =========================================
+   CAMPOS DE ENTRADA
+========================================= */
+
+.form-grupo input,
+.form-grupo select,
 .usuario-form input[type="text"],
 .usuario-form input[type="email"],
 .usuario-form input[type="password"],
 .usuario-form select {
     width: 100%;
-    min-height: 48px;
 
-    padding: 12px 14px;
+    min-height: 44px;
+
+    padding: 11px 13px;
 
     box-sizing: border-box;
 
@@ -136,104 +559,128 @@ main.container {
     color: var(--usuario-texto);
 
     border: 1px solid var(--usuario-borda);
-    border-radius: 9px;
+    border-radius: 8px;
+
+    outline: none;
 
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
 
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
-/* PLACEHOLDER */
+.usuario-form input[type="text"],
+.usuario-form input[type="email"],
+.usuario-form input[type="password"],
+.usuario-form select {
+    min-height: 48px;
+    border-radius: 9px;
+    padding: 12px 14px;
+}
 
+
+/* =========================================
+   PLACEHOLDER
+========================================= */
+
+.form-grupo input::placeholder,
 .usuario-form input::placeholder {
     color: #777777;
     opacity: 1;
 }
 
-/* FOCO NOS CAMPOS */
 
+/* =========================================
+   FOCO DOS CAMPOS
+========================================= */
+
+.form-grupo input:focus,
+.form-grupo select:focus,
 .usuario-form input:focus,
 .usuario-form select:focus {
     outline: none;
+
     border-color: var(--usuario-amarelo);
-    box-shadow: 0 0 0 2px rgba(255, 229, 138, 0.12);
+
+    box-shadow:
+        0 0 0 2px rgba(255, 229, 138, 0.12);
 }
 
-/* OPÇÕES DO SELECT */
 
-.usuario-form select option {
+/* =========================================
+   OPÇÕES DO SELECT
+========================================= */
+
+.usuario-form select option,
+.form-grupo select option {
     background-color: var(--usuario-card);
     color: var(--usuario-texto);
 }
 
-/* ==========================================
-   MENSAGEM DE ERRO
-========================================== */
 
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.mensagem-sucesso,
 .mensagem-erro {
     width: 100%;
+
     padding: 13px 16px;
+
     margin-bottom: 20px;
 
     box-sizing: border-box;
 
-    color: #ff7777;
-    background-color: rgba(255, 80, 80, 0.08);
-
-    border: 1px solid rgba(255, 100, 100, 0.3);
-    border-radius: 9px;
+    border-radius: 8px;
 
     font-size: 14px;
 }
 
-/* ==========================================
-   BOTÕES
-========================================== */
+.mensagem-sucesso {
+    border: 1px solid #166534;
+
+    background: #14532d;
+
+    color: #bbf7d0;
+}
+
+.mensagem-erro {
+    border: 1px solid #991b1b;
+
+    background: #450a0a;
+
+    color: #fecaca;
+}
+
+
+/* =========================================
+   BOTÕES DO FORMULÁRIO
+========================================= */
 
 .form-botoes {
     display: flex;
+
     justify-content: flex-start;
     align-items: center;
+
     flex-wrap: wrap;
-    gap: 14px;
+
+    gap: 12px;
 
     margin-top: 8px;
 }
 
-/* BOTÃO SALVAR */
+
+/* =========================================
+   BOTÃO SALVAR
+========================================= */
 
 .btn-salvar {
     min-height: 48px;
-    padding: 12px 24px;
 
-    background-color: var(--usuario-amarelo);
-    color: var(--usuario-preto);
-
-    border: 1px solid var(--usuario-amarelo);
-    border-radius: 9px;
-
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: background-color 0.2s ease,
-                transform 0.2s ease;
-}
-
-.btn-salvar:hover {
-    background-color: var(--usuario-amarelo-hover);
-    border-color: var(--usuario-amarelo-hover);
-    transform: translateY(-1px);
-}
-
-/* BOTÃO CANCELAR */
-
-.btn-cancelar {
-    min-height: 48px;
     padding: 12px 24px;
 
     display: inline-flex;
@@ -249,31 +696,358 @@ main.container {
     border-radius: 9px;
 
     font-family: Arial, Helvetica, sans-serif;
+
     font-size: 14px;
     font-weight: bold;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-salvar:hover {
+    background-color: var(--usuario-amarelo-hover);
+    border-color: var(--usuario-amarelo-hover);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   BOTÃO CANCELAR
+========================================= */
+
+.btn-cancelar {
+    min-height: 48px;
+
+    padding: 12px 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    background-color: #303030;
+    color: #eeeeee;
+
+    border: 1px solid #444444;
+    border-radius: 9px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 14px;
+    font-weight: bold;
+
     text-decoration: none;
     text-align: center;
 
     cursor: pointer;
 
-    transition: background-color 0.2s ease,
-                transform 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .btn-cancelar:hover {
-    background-color: var(--usuario-amarelo-hover);
-    border-color: var(--usuario-amarelo-hover);
+    background-color: #404040;
+    border-color: var(--usuario-amarelo);
+
+    color: var(--usuario-amarelo);
+
     transform: translateY(-1px);
 }
 
-/* ==========================================
-   RESPONSIVIDADE
-========================================== */
+
+/* =========================================
+   LINK PARA VOLTAR
+========================================= */
+
+.voltar-pagina {
+    margin-top: 25px;
+}
+
+.voltar-pagina a {
+    color: #a3a3a3;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.voltar-pagina a:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   PADRONIZAÇÃO DA LARGURA — USUÁRIOS
+========================================= */
+
+.page-wrapper > .usuarios-container {
+    display: block;
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 40px 23px 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PAGINAÇÃO
+   PADRÃO DAS OUTRAS TELAS
+========================================= */
+
+.usuarios-container .paginacao {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 17px 20px;
+
+    box-sizing: border-box;
+
+    background: #181818;
+
+    border: 1px solid #303030;
+    border-radius: 12px;
+
+    margin-top: 20px;
+}
+
+.usuarios-container .info-paginacao {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.usuarios-container .info-paginacao p {
+    margin: 0;
+
+    color: #A1A1AA;
+
+    font-size: 13px;
+}
+
+.usuarios-container .botoes-paginacao {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.usuarios-container .btn-pagina {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    padding: 0 13px;
+
+    background: #27272A;
+    color: #FDE68A;
+
+    border: 1px solid #3F3F46;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.usuarios-container .btn-pagina:hover {
+    color: #121212;
+
+    background: #FDE68A;
+
+    border-color: #FDE68A;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   TEMA CLARO — FILTRO
+========================================= */
+
+html[data-tema="claro"] .usuarios-filtro label {
+    color: #555555;
+}
+
+html[data-tema="claro"] .usuarios-filtro select {
+    background-color: #ffffff;
+    color: #252525;
+
+    border-color: #D8D8D0;
+}
+
+html[data-tema="claro"] .usuarios-filtro select option {
+    background-color: #ffffff;
+    color: #252525;
+}
+
+html[data-tema="claro"] .usuarios-filtro select:hover,
+html[data-tema="claro"] .usuarios-filtro select:focus {
+    border-color: #8A6100;
+}
+
+
+/* =========================================
+   TEMA CLARO — FORMULÁRIO
+========================================= */
+
+html[data-tema="claro"] main.page-wrapper .form-usuario {
+    background: #FFFFFF !important;
+
+    color: #29251F !important;
+
+    border-color: #E5D5C5 !important;
+
+    box-shadow:
+        0 10px 28px rgba(92, 53, 20, 0.07);
+}
+
+html[data-tema="claro"] main.page-wrapper .form-usuario .form-titulo h1 {
+    color: #5C3514 !important;
+}
+
+html[data-tema="claro"] main.page-wrapper .form-usuario .form-titulo p,
+html[data-tema="claro"] main.page-wrapper .form-usuario .form-grupo label {
+    color: #5C5147 !important;
+}
+
+html[data-tema="claro"] main.page-wrapper .form-usuario .form-grupo input,
+html[data-tema="claro"] main.page-wrapper .form-usuario .form-grupo select {
+    background: #FFFFFF !important;
+
+    color: #29251F !important;
+
+    border-color: #D8C7B5 !important;
+}
+
+html[data-tema="claro"] main.page-wrapper .form-usuario .form-grupo input::placeholder {
+    color: #82766A !important;
+}
+
+html[data-tema="claro"] main.page-wrapper .form-usuario .btn-cancelar {
+    background: #F3E8DC !important;
+
+    color: #5C3514 !important;
+
+    border: 1px solid #E5D5C5 !important;
+}
+
+html[data-tema="claro"] main.page-wrapper .form-usuario .btn-salvar {
+    background: #FDE68A !important;
+
+    color: #3D2B0B !important;
+
+    border: 1px solid #E8C95E !important;
+}
+
+
+/* =========================================
+   TEMA CLARO — BOTÃO DESATIVAR
+========================================= */
+
+html[data-tema="claro"] .btn-desativar {
+    background: #FDE68A;
+
+    border-color: #FDE68A;
+
+    color: #121212;
+}
+
+html[data-tema="claro"] .btn-desativar:hover {
+    background: #ffffff;
+
+    border-color: #C49A58;
+
+    color: #765000;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   TEMA CLARO — PAGINAÇÃO
+========================================= */
+
+html[data-tema="claro"] .usuarios-container .paginacao {
+    background: #FFFFFF;
+
+    border-color: #E7DFD2;
+}
+
+html[data-tema="claro"] .usuarios-container .info-paginacao p {
+    color: #514735;
+}
+
+html[data-tema="claro"] .usuarios-container .btn-pagina {
+    background: #F5F0E8;
+
+    border-color: #E7DFD2;
+
+    color: #765000;
+}
+
+html[data-tema="claro"] .usuarios-container .btn-pagina:hover {
+    color: #121212;
+
+    background: #FDE68A;
+
+    border-color: #FDE68A;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE — 768px
+========================================= */
 
 @media (max-width: 768px) {
 
+    .container {
+        width: calc(100% - 24px);
+        margin: 24px auto;
+    }
+
     main.container {
         padding: 22px 14px 35px;
+    }
+
+    .titulo-pagina {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn-novo {
+        align-self: flex-start;
     }
 
     .form-titulo h1 {
@@ -282,6 +1056,10 @@ main.container {
 
     .form-titulo p {
         font-size: 14px;
+    }
+
+    .form-usuario {
+        padding: 20px;
     }
 
     .usuario-form {
@@ -299,9 +1077,69 @@ main.container {
         width: 100%;
         box-sizing: border-box;
     }
+
+    .tabela-container th,
+    .tabela-container td {
+        padding: 12px;
+    }
 }
 
-/* TELAS PEQUENAS */
+
+/* =========================================
+   RESPONSIVIDADE — 600px
+========================================= */
+
+@media (max-width: 600px) {
+
+    .usuarios-filtro {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+    .usuarios-filtro select {
+        flex: 1;
+
+        min-width: 0;
+    }
+
+    .usuarios-container .paginacao {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .usuarios-container .info-paginacao {
+        flex-wrap: wrap;
+
+        gap: 8px 16px;
+    }
+
+    .usuarios-container .botoes-paginacao {
+        width: 100%;
+    }
+
+    .usuarios-container .btn-pagina {
+        flex: 1;
+    }
+
+    main.container {
+        padding: 18px 12px 30px;
+    }
+
+    .usuario-form {
+        padding: 18px 14px;
+    }
+
+    .form-titulo h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE — 400px
+========================================= */
 
 @media (max-width: 400px) {
 
@@ -316,5 +1154,4 @@ main.container {
     .form-titulo h1 {
         font-size: 24px;
     }
-
 }
