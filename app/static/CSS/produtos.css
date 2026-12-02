@@ -1061,3 +1061,20 @@ html[data-tema="claro"] .tabela-container tbody tr:hover td {
 html:not([data-tema="claro"]) .container .titulo-pagina h1 {
     color: #FFFFFF !important;
 }
+
+/* =========================================================
+   PRODUTOS — BOTÃO DESATIVAR NO TEMA CLARO
+   ========================================================= */
+
+html[data-tema="claro"] .container .acoes-produto .btn-desativar {
+    background: #FDE68A !important;
+    border-color: #FDE68A !important;
+    color: #121212 !important;
+}
+
+html[data-tema="claro"] .container .acoes-produto .btn-desativar:hover {
+    background: #ffffff !important;
+    border-color: #C49A58 !important;
+    color: #765000 !important;
+    transform: translateY(-1px);
+}

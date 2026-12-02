@@ -658,3 +658,130 @@ html[data-tema="claro"] .btn-desativar:hover {
     color: #765000;
     transform: translateY(-1px);
 }
+
+/* =========================================================
+   PAGINAÇÃO — FUNCIONÁRIOS / USUÁRIOS
+   Mesmo padrão visual das outras telas
+========================================================= */
+
+.usuarios-container .paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    width: 100%;
+    padding: 17px 20px;
+
+    box-sizing: border-box;
+
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.usuarios-container .info-paginacao {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.usuarios-container .info-paginacao p {
+    margin: 0;
+
+    color: #A1A1AA;
+
+    font-size: 13px;
+}
+
+.usuarios-container .botoes-paginacao {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+}
+
+.usuarios-container .btn-pagina {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+    padding: 0 13px;
+
+    background: #27272A;
+    color: #FDE68A;
+
+    border: 1px solid #3F3F46;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+.usuarios-container .btn-pagina:hover {
+    color: #121212;
+    background: #FDE68A;
+    border-color: #FDE68A;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   PAGINAÇÃO — TEMA CLARO
+========================================================= */
+
+html[data-tema="claro"] .usuarios-container .paginacao {
+    background: #FFFFFF;
+    border-color: #E7DFD2;
+}
+
+html[data-tema="claro"] .usuarios-container .info-paginacao p {
+    color: #514735;
+}
+
+html[data-tema="claro"] .usuarios-container .btn-pagina {
+    background: #F5F0E8;
+    border-color: #E7DFD2;
+    color: #765000;
+}
+
+html[data-tema="claro"] .usuarios-container .btn-pagina:hover {
+    color: #121212;
+    background: #FDE68A;
+    border-color: #FDE68A;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .usuarios-container .paginacao {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .usuarios-container .info-paginacao {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .usuarios-container .botoes-paginacao {
+        width: 100%;
+    }
+
+    .usuarios-container .btn-pagina {
+        flex: 1;
+    }
+}

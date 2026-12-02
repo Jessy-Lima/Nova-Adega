@@ -26,10 +26,19 @@ templates = Jinja2Templates(directory="app/templates")
 @router.get("/")
 def listar_usuarios(
     request: Request,
+    pagina: int = 1,
+    por_pagina: int = 14,
     db: Session = Depends(get_db),
     admin = Depends(get_admin)
 ):
-    """Lista todos os usuários com opção de ordenação."""
+    """Lista os usuários com opção de ordenação e paginação."""
+
+    # Garante que a página seja válida
+    if pagina < 1:
+        pagina = 1
+
+    # Limita a quantidade de registros por página
+    por_pagina = max(1, min(por_pagina, 100))
 
     # Opção selecionada no filtro
     ordenar = request.query_params.get("ordenar", "nome_asc")
@@ -50,10 +59,34 @@ def listar_usuarios(
         "recentes": Usuario.criando_em.desc()
     }
 
-    # Aplica a ordenação escolhida
-    criterio = ordenacoes.get(ordenar, Usuario.nome.asc())
+    # Evita valores de ordenação inválidos
+    if ordenar not in ordenacoes:
+        ordenar = "nome_asc"
 
-    usuarios = db.query(Usuario).order_by(criterio).all()
+    # Consulta os usuários
+    query = db.query(Usuario)
+
+    # Total de usuários
+    total_usuarios = query.count()
+
+    # Calcula o total de páginas
+    total_paginas = max(
+        1,
+        (total_usuarios + por_pagina - 1) // por_pagina
+    )
+
+    # Evita acessar uma página inexistente
+    if pagina > total_paginas:
+        pagina = total_paginas
+
+    # Busca somente os usuários da página atual
+    usuarios = (
+        query
+        .order_by(ordenacoes[ordenar])
+        .offset((pagina - 1) * por_pagina)
+        .limit(por_pagina)
+        .all()
+    )
 
     return templates.TemplateResponse(
         request,
@@ -62,10 +95,13 @@ def listar_usuarios(
             "request": request,
             "usuario": admin,
             "usuarios": usuarios,
-            "ordenar": ordenar
+            "ordenar": ordenar,
+            "pagina": pagina,
+            "por_pagina": por_pagina,
+            "total_usuarios": total_usuarios,
+            "total_paginas": total_paginas
         }
     )
-
 
 # ============================================================
 # CADASTRO
